@@ -4,10 +4,10 @@ import { createHash } from "node:crypto";
 import generatedSnapshot from "../../data/construction-knowledge.json";
 import type { ChatRequest } from "@/lib/chat-contract";
 
-export type ConstructionKnowledgeId = "facade-systems" | "construction-operations" | "estimating-project-control" | "quality-safety-logistics" | "regulatory-source-map";
+export type ConstructionKnowledgeId = "drawing-review" | "facade-systems" | "construction-operations" | "estimating-project-control" | "quality-safety-logistics" | "regulatory-source-map";
 export type ConstructionReference = { id: ConstructionKnowledgeId; source: string; title: string; text: string; checkedAt: string; fingerprint: string };
 export type ConstructionKnowledge = { schemaVersion: 1; source: "versioned-construction-references"; checkedAt: string; fingerprint: string; documents: ConstructionReference[] };
-const identifiers: ConstructionKnowledgeId[] = ["facade-systems", "construction-operations", "estimating-project-control", "quality-safety-logistics", "regulatory-source-map"];
+const identifiers: ConstructionKnowledgeId[] = ["drawing-review", "facade-systems", "construction-operations", "estimating-project-control", "quality-safety-logistics", "regulatory-source-map"];
 export const MAX_CONSTRUCTION_REFERENCES = 3;
 export const MAX_CONSTRUCTION_CONTEXT_CHARACTERS = 24_000;
 const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
@@ -29,6 +29,7 @@ export function loadConstructionKnowledge(): ConstructionKnowledge {
 }
 
 const topics: Array<{ id: ConstructionKnowledgeId; pattern: RegExp }> = [
+  { id: "drawing-review", pattern: /чертеж|экспликац.{0,12}помещен|поэтажн.{0,12}план|план(?:ы|а|е|ов)?\s+(?:(?:первого|второго|третьего|типового)\s+)?(?:этаж|подвал)|(?:комплект|раздел)\s+ар(?!\p{L})|(?:pdf|пдф)[ -]+проект|ведомост.{0,10}объем.{0,10}работ/iu },
   { id: "facade-systems", pattern: /фасад|откос|подсистем|сайдинг|клинкер|фиброцемент|облицовк|сфтк|вентфасад|(?:^|[^\p{L}])нфс(?:[^\p{L}]|$)|hpl/iu },
   { id: "construction-operations", pattern: /фундамент|бетон|железобетон|кровл|гидроизоляц|кладк|кирпич|газобетон|землян|котлован|стяжк|монтаж|план\s+работ|отделк|инженерн.{0,15}сет|водопровод|канализац|электроснабж|график.{0,15}работ/iu },
   { id: "estimating-project-control", pattern: /смет|расцен|себестоим|прибыл|денежн.{0,15}остат|план[ -]?факт|бюджет|закуп|калькуляц|стоимост|расход|оплат|клиент|договор|материал|ведомост|запас|упаков|количеств|(?:^|[^\p{L}])wbs(?:[^\p{L}]|$)/iu },
@@ -57,7 +58,7 @@ export function selectConstructionKnowledge(request: ChatRequest): ConstructionR
   const scores = new Map<ConstructionKnowledgeId, number>();
   direct.forEach((id, index) => scores.set(id, (id === "regulatory-source-map" ? 130 : id === "quality-safety-logistics" && /безопас|высот|пожар/iu.test(current) ? 120 : 100) - index));
   const quantityFollowUp = isContinuation(current) && /сколько|количеств|упаков|материал|запас/iu.test(current) && !/смет|прибыл|клиент|договор|бюджет/iu.test(current);
-  const hasCurrentSubject = direct.some((id) => ["facade-systems", "construction-operations"].includes(id) || id === "estimating-project-control" && !quantityFollowUp);
+  const hasCurrentSubject = direct.some((id) => ["drawing-review", "facade-systems", "construction-operations"].includes(id) || id === "estimating-project-control" && !quantityFollowUp);
   const shortFollowUp = current.length <= 400 && (isContinuation(current) || direct.length > 0 && !hasCurrentSubject);
   if (!hasCurrentSubject && shortFollowUp) {
     const previousUsers = (request.history ?? []).filter((message) => message.role === "user").slice(-3).reverse();

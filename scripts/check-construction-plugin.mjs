@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const repository = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const root = join(repository, "plugin-source/svoi-lyudi-builder/skills/construction-assistant/references");
-const files = ["facade-systems.md", "construction-operations.md", "estimating-project-control.md", "quality-safety-logistics.md", "regulatory-source-map.md"];
+const files = ["drawing-review.md", "facade-systems.md", "construction-operations.md", "estimating-project-control.md", "quality-safety-logistics.md", "regulatory-source-map.md"];
 const documents = await Promise.all(files.map(async (name) => ({ name, text: await readFile(join(root, name), "utf8") })));
 const content = documents.map((document) => document.text).join("\n");
 for (const document of documents) {

@@ -31,7 +31,7 @@ Codebase Memory 0.12.1: AGENTS.md, код и тесты приоритетнее
 Сборочный data/codebase-memory.json: /api/mcp (get_project_memory/get_memory_status/search_codebase/get_file_outline), /api/project-memory (status/sections). Публичные правила/символы + revision/fingerprint, без клиентов, секретов, диалогов и внешней записи.
 ## CONSTRUCTION KNOWLEDGE
 
-База: plugin-source/svoi-lyudi-builder/skills/construction-assistant/references. Действующие требования, проект и техкарта точного продукта обязательны; конфликт — проектировщику. Не переносить нормы/крепёж между изделиями; фото/оценка не проект/приёмка. Допущения отмечать. С 26.10.2026 надбавка к труду отменена; цену утверждает владелец.
+База: plugin-source/svoi-lyudi-builder/skills/construction-assistant/references. Действующие требования, проект и техкарта точного продукта обязательны; конфликт — проектировщику. Не переносить нормы/крепёж между изделиями; фото/оценка не проект/приёмка. Допущения отмечать. Чертежи: drawing-review.md, привязка объёмов к листам и ревизиям, список недостающих исходных данных. С 26.10.2026 надбавка к труду отменена; цену утверждает владелец.
 
 ## FACADE MATERIAL CATALOG
 
