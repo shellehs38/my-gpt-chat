@@ -73,3 +73,19 @@ test("unrelated conversation does not inherit construction data from assistant m
   assert.doesNotMatch(buildInstructions(request), /СПРАВОЧНАЯ СТРОИТЕЛЬНАЯ БАЗА/);
   assert.deepEqual(ids({ mode: "documents", message: "Напиши поздравление с днём рождения." }), []);
 });
+
+test("the web assistant receives the drawing review workflow for an explicit floor plan request", () => {
+  const request: ChatRequest = {
+    mode: "general",
+    message: "Разбери план этажа и экспликацию.",
+    history: [{ role: "user", content: "Рассчитай сумму за монтаж сайдинга на фасаде." }],
+  };
+  assert.deepEqual(ids(request), ["drawing-review"]);
+  const source = readFileSync(join(process.cwd(), "plugin-source/svoi-lyudi-builder/skills/construction-assistant/references/drawing-review.md"), "utf8").trim() + "\n";
+  assert.ok(buildInstructions(request).includes(JSON.stringify(source)));
+});
+
+test("a facade estimate from an architectural project receives drawings, facade and estimate references", () => {
+  const request: ChatRequest = { mode: "facade", message: "Разбери PDF проекта и проверь, хватит ли данных на смету фасада." };
+  assert.deepEqual(ids(request), ["drawing-review", "facade-systems", "estimating-project-control"]);
+});

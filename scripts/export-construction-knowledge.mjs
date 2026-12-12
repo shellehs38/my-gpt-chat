@@ -7,7 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const referenceDirectory = "plugin-source/svoi-lyudi-builder/skills/construction-assistant/references";
 // Only this public reference set is exported; no plugin actions, private pricing,
 // customer records or Google credentials can enter the website's model context.
-const identifiers = ["facade-systems", "construction-operations", "estimating-project-control", "quality-safety-logistics", "regulatory-source-map"];
+const identifiers = ["drawing-review", "facade-systems", "construction-operations", "estimating-project-control", "quality-safety-logistics", "regulatory-source-map"];
 const sha256 = (text) => createHash("sha256").update(text).digest("hex");
 const files = await Promise.all(identifiers.map(async (id) => {
   const source = `${referenceDirectory}/${id}.md`;
