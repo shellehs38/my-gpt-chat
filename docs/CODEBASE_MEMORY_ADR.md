@@ -19,6 +19,9 @@ lib/estimate.ts: точные деньги, неизвестное не ноль
 ## COMPANY DOCUMENT BRANDING
 
 Каждый клиентский документ: оригинальный утверждённый PNG в шапке + крупный полупрозрачный знак «СВОИ ЛЮДИ» на каждой странице; без PNG файл не выдавать. Проверять PDF/DOCX/XLSX/HTML и печать. /api/documents/export, lib/server/document-export.ts, lib/document-branding.ts. Полные правила: DOCUMENT_BRANDING.md, BRAND_LOGO_RULES.md.
+
+Входящие PDF/DOCX/XLSX: локальный MarkItDown в Codex, сверка с оригиналом. Сканы и чертежи проверять визуально, формулы и суммы — по книге. Правила: .agents/skills/markitdown-document-intake/SKILL.md.
+
 ## GOOGLE DRIVE CONNECTION STAGE
 
 OAuth openid+drive.file, стабильный owner. DriveAutosave: неизменяемый JSON/outbox/ID; saved только после проверки папки/размера/SHA-256/чтения. Очистка удаляет локальную очередь и паузит синхронизацию, не облако. Фото /api/drawing отдельно, калькуляторы отдельно от Drive.
